@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Background, BackgroundVariant, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import TopMenu from "./top-menu/TopMenu.jsx";
+import ModeModal from "./mode-modal/ModeModal.jsx";
 import "./top-menu/top-menu.css";
 import DiagramStepBar from "./components/DiagramStepBar.jsx";
 import { REFIT_EVENT, useFitOnResize } from "./hooks/useFitOnResize";
@@ -11,6 +12,9 @@ import { boxPassport, sidePoint } from "./diagram-kit/diagramKit.js";
 import "./diagram-kit/diagram-kit.css";
 import "./standalone-ui.css";
 import "./app.css";
+
+// The Real-or-mock modal's line (it replaced the simulation banner). This lab is mock only (Real is refused by the server), so the mode is fixed and there is no REAL line.
+export const MODE_LINES = { mock: "All tokens, issuers and trust domains are in-process mocks. Nothing leaves this container." };
 
 const FIT = { padding: 0.08 };
 const HANDLES = [["t", Position.Top], ["b", Position.Bottom], ["l", Position.Left], ["r", Position.Right]];
@@ -224,7 +228,6 @@ export default function App() {
           onReset={reset}
         />
       </header>
-      <div className="banner">Simulation: all tokens, issuers and trust domains are in-process mocks. Nothing leaves this container. Mode: {mode}.</div>
       {present && (
         <section className="card result">
           <h2>{PATTERN.title} (presenter mode)</h2>
@@ -310,6 +313,7 @@ export default function App() {
       <footer className="muted">
         {health ? `health: ${health.status} (${health.catalogId})` : 'health: unknown'} · IETF WIMSE arch draft-ietf-wimse-arch-09, WPT draft-ietf-wimse-wpt-02 · mock only
       </footer>
+      <ModeModal mode="mock" lines={MODE_LINES} storageKey="wimse-mode" />
     </div>
   );
 }

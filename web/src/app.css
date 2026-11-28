@@ -21,7 +21,6 @@ body { margin: 0; background: var(--bg-lab, var(--bg)); color: var(--text-body, 
   background: var(--box-dark); color: var(--on-box); border-bottom: 3px solid transparent; border-image: var(--accent-gradient) 1; }
 .shell-bar :focus-visible { outline: 3px solid var(--on-box); outline-offset: 2px; }
 .shell-bar h1 { margin: 0; font-size: 1.2rem; color: var(--on-box); }
-.banner { font-size: 0.95rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; }
 
 .cards { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
 @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
