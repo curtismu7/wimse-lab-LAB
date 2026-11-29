@@ -38,6 +38,12 @@ describe("Real-or-mock modal", () => {
     expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 
+  it("keeps the mock-only claim on the page after Got it (footer)", async () => {
+    render(<App />);
+    fireEvent.click(await screen.findByTestId("mode-modal-ok"));
+    expect(await screen.findByText(/mock only: every token, issuer and trust domain is an in-process mock/)).toBeInTheDocument();
+  });
+
   it("Escape closes it", async () => {
     render(<App />);
     await screen.findByTestId("mode-modal");

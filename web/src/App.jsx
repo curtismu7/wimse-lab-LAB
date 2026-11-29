@@ -311,7 +311,7 @@ export default function App() {
       </section>
 
       <footer className="muted">
-        {health ? `health: ${health.status} (${health.catalogId})` : 'health: unknown'} · IETF WIMSE arch draft-ietf-wimse-arch-09, WPT draft-ietf-wimse-wpt-02 · mock only
+        {health ? `health: ${health.status} (${health.catalogId})` : 'health: unknown'} · IETF WIMSE arch draft-ietf-wimse-arch-09, WPT draft-ietf-wimse-wpt-02 · mock only: every token, issuer and trust domain is an in-process mock
       </footer>
       <ModeModal mode="mock" lines={MODE_LINES} storageKey="wimse-mode" />
     </div>
