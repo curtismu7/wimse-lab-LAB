@@ -39,10 +39,12 @@ describe("Real-or-mock modal", () => {
     expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 
-  it("keeps the mock-only claim on the page after Got it (footer)", async () => {
+  it("after Got it the page carries no persistent mock claim added by the modal (the footer is back to its original \"mock only\")", async () => {
     render(<App />);
     fireEvent.click(await screen.findByTestId("mode-modal-ok"));
-    expect(await screen.findByText(/mock only: every token, issuer and trust domain is an in-process mock/)).toBeInTheDocument();
+    const footer = await waitFor(() => { const f = document.querySelector("footer"); expect(f).toHaveTextContent(/health: ok/); return f; });
+    expect(footer.textContent).toMatch(/· mock only$/);
+    expect(document.body.textContent).not.toMatch(/in-process mock/);
   });
 
   it("Escape closes it", async () => {
