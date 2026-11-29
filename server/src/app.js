@@ -36,7 +36,7 @@ const STORY = {
     'The context service mints a Txn-Token for {{cast.user}}.',
     '{{cast.gateway}} calls {{cast.orders}}: WIT + WPT (aud=https://orders.example.com/api, wth, tth) + Txn-Token.',
     '{{cast.orders}} verifies, then calls {{cast.billing}} the same way.',
-    'Steal any single token and it is useless elsewhere: the WPT binds audience, WIT and context together.',
+    'A swapped token or a wrong audience is refused: the WPT carries the audience and hashes of the WIT and Txn-Token, and the lab checks them (signatures are mocks, not verified).',
   ],
 };
 

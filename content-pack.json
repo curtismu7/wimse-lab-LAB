@@ -1,7 +1,7 @@
 {
   "id": "wimse-lab",
   "title": "WIMSE Lab",
-  "summary": "IETF WIMSE mock: trust domains, Workload Identity Tokens (WIT), Workload Proof Tokens (WPT), and a multi-hop chain where every hop is verified and cryptographically bound.",
+  "summary": "IETF WIMSE mock: trust domains, Workload Identity Tokens (WIT), Workload Proof Tokens (WPT), and a multi-hop chain where every hop is checked against hash-bound claims (signatures are mocks, not verified).",
   "verticals": ["default"],
   "cards": [
     { "id": "trust-domain", "title": "Trust domain", "body": "The administrative scope for workload identities. Our issuer is authorized for {{cast.trustDomain}} only; a credential naming another domain is refused even when our own key signed it." },

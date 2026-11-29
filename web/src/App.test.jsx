@@ -22,7 +22,8 @@ describe("Real-or-mock modal", () => {
     expect(m).toHaveTextContent(/^MOCK/);
     expect(m).toHaveTextContent(MODE_LINES.mock);
     expect(m).toHaveTextContent(/in-process mocks/);
-    expect(m).toHaveTextContent(/Nothing leaves this container/);
+    expect(m).toHaveTextContent(/signatures are not verified/);
+    expect(m).toHaveTextContent(/Nothing leaves this machine from the lab's server/);
     expect(document.querySelector(".banner")).toBeNull();
     expect(document.body.textContent).not.toMatch(/Simulation: all tokens/);
     await waitFor(() => expect(screen.getByText(/health: ok/)).toBeInTheDocument());
@@ -51,7 +52,7 @@ describe("Real-or-mock modal", () => {
     expect(screen.queryByTestId("mode-modal")).toBeNull();
   });
 
-  it("stays MOCK even when the server answers with a real-looking mode (the lab can never reach Real)", async () => {
+  it("does not wire the modal to /api/info: it stays MOCK even if source says real (the prop is fixed, this lab has no Real mode)", async () => {
     globalThis.fetch = vi.fn(async (url) => ({ ok: true, status: 200, json: async () => (url === "/api/health" ? HEALTH : url === "/api/info" ? { ...INFO, source: "real" } : {}) }));
     render(<App />);
     expect(await screen.findByTestId("mode-modal")).toHaveAttribute("data-mode", "mock");

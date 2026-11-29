@@ -6,6 +6,6 @@
 4. **WPT** — the per-request proof: `Authorization: WPT <jwt>`. Its claims bind everything together: `aud` = exact target URI, `exp` = seconds, `jti` = replay protection, `wth` = hash of the WIT, `tth` = hash of the user-context Txn-Token.
 5. **Run the chain** — gateway → orders → billing. Every hop: WIT + WPT + Txn-Token, all validated.
 6. **Break it** — wrong audience refused (aud mismatch), swapped user context refused (tth), swapped workload identity refused (wth), expired refused, rogue domain refused by trust-domain mapping.
-7. **Takeaway** — identity is verified hop by hop and cryptographically bound to the request: steal a token and it is useless elsewhere.
+7. **Takeaway** — each hop checks that the WPT's audience and its hashes of the WIT and Txn-Token match what is presented, so a swapped token or wrong audience is refused. In this lab the signatures are mocks and are not verified; real WIMSE verifies them against `cnf.jwk`.
 
 Compare with workload-cert-lab (the X.509/mTLS variant) and workload-identity-lab (the Privilege gateway variant).
