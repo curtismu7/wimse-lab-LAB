@@ -7,8 +7,8 @@ A mock, fully offline lab for the IETF **WIMSE** (Workload Identity in Multi Sys
 ## What it shows
 
 - **Trust domains**: an issuer is authorized for exactly one domain (`corp.example.com`); a `wimse://` identifier naming a different domain is refused even when signed by the same key.
-- **Workload Identity Token (WIT)**: a JWT with `sub: wimse://trust-domain/workload`, a `cnf.jwk` confirmation claim (never bearer), short `exp`.
-- **Workload Proof Token (WPT)**: a per-request JWT with `aud` (target URI), `exp`, `jti` (replay), `wth` (hash of the WIT) and `tth` (hash of the Txn-Token). Sent as `Authorization: WPT <token>`, with the WIT in `Workload-Identity-Token`.
+- **Workload Identity Token (WIT)**: a JWT with `sub: wimse://trust-domain/workload`, a `cnf.jwk` confirmation claim (never bearer; in this lab possession is not checked), short `exp`.
+- **Workload Proof Token (WPT)**: a per-request JWT with `aud` (target URI), `exp`, `jti` (replay; present but not tracked in the lab's chain), `wth` (hash of the WIT) and `tth` (hash of the Txn-Token). Sent as `Authorization: WPT <token>`, with the WIT in `Workload-Identity-Token`.
 - **Multi-hop chain**: Gateway → Orders → Billing, every hop presenting WIT + WPT + Txn-Token.
 - **Break it**: wrong audience, swapped Txn-Token (tth), swapped WIT (wth), expired WIT, rogue trust domain.
 

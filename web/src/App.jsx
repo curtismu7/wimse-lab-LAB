@@ -29,9 +29,9 @@ const PATTERN = {
     { id: "txn", label: "Context service", kind: "idp", x: 340, y: 340 },
   ],
   steps: [
-    { from: "issuer", to: "gateway", label: "(1) WIT: who the workload is + cnf key", say: "The issuer mints a Workload Identity Token for the gateway: sub names the workload in the trust domain, cnf.jwk carries its public key. A WIT is never bearer." },
+    { from: "issuer", to: "gateway", label: "(1) WIT: who the workload is + cnf key", say: "The issuer mints a Workload Identity Token for the gateway: sub names the workload in the trust domain, cnf.jwk carries its public key. A WIT is never bearer (in this lab possession is not checked)." },
     { from: "txn", to: "gateway", label: "Txn-Token: Alice's context", say: "The context service mints a Txn-Token carrying the end-user context (Alice) for this transaction." },
-    { from: "gateway", to: "orders", label: "(2) WIT + WPT + Txn-Token", say: "The gateway calls orders: WIT + WPT (aud = exact target URI, exp seconds, jti replay, wth = hash of the WIT, tth = hash of the Txn-Token) + the Txn-Token. Orders verifies every claim." },
+    { from: "gateway", to: "orders", label: "(2) WIT + WPT + Txn-Token", say: "The gateway calls orders: WIT + WPT (aud = exact target URI, exp seconds, jti present but not tracked in the lab's chain, wth = hash of the WIT, tth = hash of the Txn-Token) + the Txn-Token. Orders verifies every claim." },
     { from: "orders", to: "billing", label: "(3) WIT + WPT (binds Txn)", say: "Orders calls billing the same way. The WPT carries hashes of the WIT and the Txn-Token plus the exact audience, and the lab checks them, so a swapped token or a wrong audience is refused. The signatures are mocks and are not verified." },
   ],
 };
