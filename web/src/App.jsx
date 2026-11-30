@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Background, BackgroundVariant, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import TopMenu from "./top-menu/TopMenu.jsx";
+import ModeModal from "./mode-modal/ModeModal.jsx";
 import "./top-menu/top-menu.css";
 import DiagramStepBar from "./components/DiagramStepBar.jsx";
 import { REFIT_EVENT, useFitOnResize } from "./hooks/useFitOnResize";
@@ -11,6 +12,9 @@ import { boxPassport, sidePoint } from "./diagram-kit/diagramKit.js";
 import "./diagram-kit/diagram-kit.css";
 import "./standalone-ui.css";
 import "./app.css";
+
+// The Real-or-mock modal's line (it replaced the simulation banner). This lab is mock only (Real is refused by the server), so the mode is fixed and there is no REAL line.
+export const MODE_LINES = { mock: "All tokens, issuers and trust domains are in-process mocks, and signatures are not verified. Nothing leaves this machine from the lab's server." };
 
 const FIT = { padding: 0.08 };
 const HANDLES = [["t", Position.Top], ["b", Position.Bottom], ["l", Position.Left], ["r", Position.Right]];
@@ -25,10 +29,10 @@ const PATTERN = {
     { id: "txn", label: "Context service", kind: "idp", x: 340, y: 340 },
   ],
   steps: [
-    { from: "issuer", to: "gateway", label: "(1) WIT: who the workload is + cnf key", say: "The issuer mints a Workload Identity Token for the gateway: sub names the workload in the trust domain, cnf.jwk carries its public key. A WIT is never bearer." },
+    { from: "issuer", to: "gateway", label: "(1) WIT: who the workload is + cnf key", say: "The issuer mints a Workload Identity Token for the gateway: sub names the workload in the trust domain, cnf.jwk carries its public key. A WIT is never bearer (in this lab possession is not checked)." },
     { from: "txn", to: "gateway", label: "Txn-Token: Alice's context", say: "The context service mints a Txn-Token carrying the end-user context (Alice) for this transaction." },
-    { from: "gateway", to: "orders", label: "(2) WIT + WPT + Txn-Token", say: "The gateway calls orders: WIT + WPT (aud = exact target URI, exp seconds, jti replay, wth = hash of the WIT, tth = hash of the Txn-Token) + the Txn-Token. Orders verifies every claim." },
-    { from: "orders", to: "billing", label: "(3) WIT + WPT (binds Txn)", say: "Orders calls billing the same way. The WPT cryptographically binds identity, audience and context: steal any single token and it is useless elsewhere." },
+    { from: "gateway", to: "orders", label: "(2) WIT + WPT + Txn-Token", say: "The gateway calls orders: WIT + WPT (aud = exact target URI, exp seconds, jti present but not tracked in the lab's chain, wth = hash of the WIT, tth = hash of the Txn-Token) + the Txn-Token. Orders verifies every claim." },
+    { from: "orders", to: "billing", label: "(3) WIT + WPT (binds Txn)", say: "Orders calls billing the same way. The WPT carries hashes of the WIT and the Txn-Token plus the exact audience, and the lab checks them, so a swapped token or a wrong audience is refused. The signatures are mocks and are not verified." },
   ],
 };
 
@@ -224,7 +228,6 @@ export default function App() {
           onReset={reset}
         />
       </header>
-      <div className="banner">Simulation: all tokens, issuers and trust domains are in-process mocks. Nothing leaves this container. Mode: {mode}.</div>
       {present && (
         <section className="card result">
           <h2>{PATTERN.title} (presenter mode)</h2>
@@ -245,7 +248,7 @@ export default function App() {
       <section className="cards">
         <div className="card">
           <h2><span className="step-num" aria-hidden="true">1</span>Chain</h2>
-          <p>Issuer mints a Workload Identity Token (WIT) for the gateway. A context service mints a Txn-Token for Alice. Every hop presents WIT + WPT (Workload Proof Token) + Txn-Token; the WPT&apos;s wth/tth claims cryptographically bind them together. Click any box for its details.</p>
+          <p>Issuer mints a Workload Identity Token (WIT) for the gateway. A context service mints a Txn-Token for Alice. Every hop presents WIT + WPT (Workload Proof Token) + Txn-Token; the WPT&apos;s wth/tth claims carry hashes of the WIT and the Txn-Token, which the lab checks (signatures are mock and not verified). Click any box for its details.</p>
           <DiagramStepBar stepper={stepper} caption={step ? step.label : ""} testId="wlab-step-bar" />
           {step && (
             <article className="track__now" data-testid="wlab-now">
@@ -310,6 +313,7 @@ export default function App() {
       <footer className="muted">
         {health ? `health: ${health.status} (${health.catalogId})` : 'health: unknown'} · IETF WIMSE arch draft-ietf-wimse-arch-09, WPT draft-ietf-wimse-wpt-02 · mock only
       </footer>
+      <ModeModal mode="mock" lines={MODE_LINES} storageKey="wimse-mode" />
     </div>
   );
 }
