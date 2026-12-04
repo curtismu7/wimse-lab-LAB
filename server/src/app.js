@@ -6,6 +6,7 @@ import {
 import { getMode, setMode, realAvailable, REAL_HINT } from './mode.js';
 import { install as installNetguard, assertMockZeroOutbound } from './netguard.js';
 import { diagram as studioDiagram } from '../../scripts/diagram-data.mjs';
+import { mountShelfRoute } from './shelfLink.js';
 
 const TRUST_DOMAIN = 'corp.example.com';
 const ISSUER = { issuer: 'https://issuer.example.com', trustDomain: TRUST_DOMAIN };
@@ -40,7 +41,7 @@ const STORY = {
   ],
 };
 
-export function createApp() {
+export function createApp({ env = process.env } = {}) {
   installNetguard();
   const app = express();
   app.use(express.json());
@@ -195,6 +196,11 @@ export function createApp() {
     }
     return res.status(400).json({ error: 'unknown_attack', message: 'kind must be one of wrong-aud, swap-txn, swap-wit, expired, untrusted-domain' });
   });
+
+  // GET /api/shelf: the Demo Shelf URL for the header's Shelf link (shared/shelf-link-server; SHELF_URL, null when unset).
+  const shelf = express.Router();
+  mountShelfRoute(shelf, { env });
+  app.use('/api', shelf);
 
   // Rule 23: any unreachable upstream answers structured JSON, never an HTML page or a hang.
   app.use('/api', (err, _req, res, _next) => {
