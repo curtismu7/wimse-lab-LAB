@@ -5,6 +5,7 @@ import TopMenu from "./top-menu/TopMenu.jsx";
 import ModeModal from "./mode-modal/ModeModal.jsx";
 import "./top-menu/top-menu.css";
 import DiagramStepBar from "./components/DiagramStepBar.jsx";
+import ShelfLink from "./components/ShelfLink.jsx";
 import { REFIT_EVENT, useFitOnResize } from "./hooks/useFitOnResize";
 import { useDiagramStepper } from "./hooks/useDiagramStepper";
 import { ArrowNoLabel, EdgeLabels, FitOpen, Passport, PassportActions } from "./diagram-kit/DiagramKit.jsx";
@@ -226,7 +227,9 @@ export default function App() {
           present={{ active: present, onToggle: () => setPresent((p) => !p) }}
           talkTrack={{ active: talkTrack, onToggle: () => setTalkTrack((t) => !t) }}
           onReset={reset}
-        />
+        >
+          <ShelfLink />
+        </TopMenu>
       </header>
       {present && (
         <section className="card result">

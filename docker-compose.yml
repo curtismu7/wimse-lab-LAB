@@ -8,6 +8,7 @@ services:
     environment:
       - PORT=7822
       - NODE_ENV=production
+      - SHELF_URL=${SHELF_URL:-https://local.ping-devops.com:8443/demo-shelf}
     restart: unless-stopped
     read_only: true
     tmpfs:
